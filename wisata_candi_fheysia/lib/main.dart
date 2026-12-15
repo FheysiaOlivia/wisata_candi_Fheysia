@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:wisata_candi_fheysia/data/candi_data.dart';
 import 'package:wisata_candi_fheysia/screens/detail_screen.dart';
+import 'package:wisata_candi_fheysia/screens/favorite_screen.dart';
 import 'package:wisata_candi_fheysia/screens/home_screen.dart';
 import 'package:wisata_candi_fheysia/screens/profile_screen.dart';
 import 'package:wisata_candi_fheysia/screens/search_screen.dart';
@@ -39,6 +40,7 @@ class MyApp extends StatelessWidget {
   }
 }
 
+
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 
@@ -47,14 +49,59 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  // todo 1 deklarsi variabel
+  // todo 1 deklarasi variabel
+  int _currentIndex = 0;
+
+  final List<Widget> _children = [
+    HomeScreen(),
+    SearchScreen(),
+    FavoriteScreen(),
+    ProfileScreen(),
+  ];
+
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      // todo 2 buat properti body berupa widget yg ditampilkan
-      // todo 3 buat properti BottomNavigationBar dengan nilai theme
-      // todo 4 buat data dan child dari theme
+    return Scaffold(
+      // todo 2 buat properti body
+      body: _children[_currentIndex],
+
+      // todo 3 buat BottomNavigationBar
+      bottomNavigationBar: Theme(
+        // todo 4 buat data dan child dari Theme
+        data: Theme.of(context).copyWith(
+          canvasColor: Colors.deepPurple[50],
+        ),
+
+        child: BottomNavigationBar(
+          currentIndex: _currentIndex,
+          onTap: (index) {
+            setState(() {
+              _currentIndex = index;
+            });
+          },
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home, color: Colors.deepPurple,),
+              label: 'Home',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.search, color: Colors.deepPurple,),
+              label: 'Search',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.favorite, color: Colors.deepPurple,),
+              label: 'Favorite',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.person, color: Colors.deepPurple,),
+              label: 'Profile',
+            ),
+          ],
+          selectedItemColor: Colors.deepPurple,
+          unselectedItemColor: Colors.deepPurple[100],
+          showUnselectedLabels: true,
+        ),
+      ),
     );
   }
 }
-
